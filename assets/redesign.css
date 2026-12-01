@@ -145,3 +145,9 @@
 .flow-sec .wrap{width:100%;min-width:0}
 .flow--timeline,.flow--timeline li,.flow--timeline li>div{min-width:0}
 @media(max-width:999px){.flow-sec h2{max-width:16ch;white-space:normal}.flow--timeline li>div{flex:1 1 0}}
+
+.aerial-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.aerial-intro-grid figure{margin:0}.aerial-intro-grid img{display:block;width:100%;height:auto;border-radius:5px}@media(max-width:699px){.aerial-intro-grid{grid-template-columns:1fr;gap:28px}}
+
+.hero--interior .photo--hero img[data-photo="AERIALVENDOR"]{aspect-ratio:1280/757;object-fit:contain;height:auto}.aerial-film{background:#f3f1ed}.aerial-film video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;object-fit:contain;background:#111;border-radius:5px}.aerial-film h2{margin-bottom:24px}
+
+.inspection-video-hero{min-height:560px}.inspection-video-hero .home-hero-media::after{background:linear-gradient(90deg,rgba(7,13,16,.9),rgba(7,13,16,.72) 45%,rgba(7,13,16,.3))}.inspection-video-hero h1{max-width:720px}.inspection-video-hero .crumbs{margin-bottom:24px}.inspection-video-hero .home-hero-content{padding-bottom:110px}.aerial-report{background:#f3f1ed}@media(max-width:699px){.inspection-video-hero{min-height:570px}.inspection-video-hero .home-hero-media::after{background:rgba(7,13,16,.72)}.inspection-video-hero .home-hero-content{padding-bottom:100px}.aerial-report figure{order:2}}
