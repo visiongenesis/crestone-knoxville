@@ -3,3 +3,7 @@
 .repair-pair img{height:480px;object-fit:contain;background:#ecebe7}.photo-note{font-size:.9375rem;color:var(--muted);margin-top:20px;max-width:800px}.multifamily-photo{max-width:660px;margin:auto}.multifamily-photo img{max-height:680px;object-fit:contain}.workflow-section{padding:72px 0;background:var(--warm)}.workflow{padding:0;margin:32px 0 0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:24px}.workflow li{border-top:3px solid var(--gold);padding-top:20px}.workflow strong{font-size:1rem}.workflow p{font-size:.9375rem;color:var(--muted);margin:8px 0 0}@media(max-width:800px){.workflow{grid-template-columns:repeat(2,1fr)}.workflow-section{padding:56px 0}.repair-pair img{height:400px}}@media(max-width:540px){.workflow{grid-template-columns:1fr}.repair-pair img{height:420px}}
 
 .siding-pair img{height:440px;object-fit:contain;background:#f2f3f4}.work-area{max-width:920px;margin:40px auto 0}.completion-sample{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}.completion-sample h3{font-family:Poppins,Arial,sans-serif;font-size:1.3rem;line-height:1.4;margin:0 0 12px}.completion-sample p{max-width:650px}@media(max-width:540px){.siding-pair img{height:auto;max-height:480px}}
+
+/* Geometrically align existing source photos in the comparison viewport. */
+.repair-pair figure>a{position:relative;overflow:hidden;aspect-ratio:63/76;background:#ecebe7}
+.repair-pair figure>a img{position:absolute;width:100%;max-width:none;height:auto;left:0;top:0;object-fit:initial;background:none;transform-origin:0 0}
