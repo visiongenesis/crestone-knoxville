@@ -4,6 +4,6 @@
 
 .siding-pair img{height:440px;object-fit:contain;background:#f2f3f4}.work-area{max-width:920px;margin:40px auto 0}.completion-sample{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}.completion-sample h3{font-family:Poppins,Arial,sans-serif;font-size:1.3rem;line-height:1.4;margin:0 0 12px}.completion-sample p{max-width:650px}@media(max-width:540px){.siding-pair img{height:auto;max-height:480px}}
 
-/* Geometrically align existing source photos in the comparison viewport. */
-.repair-pair figure>a{position:relative;overflow:hidden;aspect-ratio:63/76;background:#ecebe7}
-.repair-pair figure>a img{position:absolute;width:100%;max-width:none;height:auto;left:0;top:0;object-fit:initial;background:none;transform-origin:0 0}
+/* Original completed-work camera angle and full flashing; no projective distortion. */
+.repair-pair figure>a{display:block;background:#ecebe7}
+.repair-pair figure>a img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
