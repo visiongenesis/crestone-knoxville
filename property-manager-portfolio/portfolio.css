@@ -8,3 +8,20 @@
 .repair-pair figure>a{display:block;background:#ecebe7}
 .repair-pair figure>a img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
 
+
+/* Property-manager portfolio: marketing revision. */
+.workflow{grid-template-columns:repeat(4,1fr);gap:32px}
+.document-links{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+.detail-feature{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.detail-feature img{max-height:520px;object-fit:contain;background:#f2f3f4}
+.multifamily-gallery{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.multifamily-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.protection-gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.protection-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:800px){.workflow{grid-template-columns:repeat(2,1fr)}.detail-feature{gap:28px}}
+@media(max-width:540px){.workflow,.detail-feature,.multifamily-gallery,.protection-gallery{grid-template-columns:1fr}.detail-feature img{max-height:420px}.document-links .button{width:100%;justify-content:center}}
+
+.multifamily-hero{max-width:920px;margin:0 auto 40px}.multifamily-hero img{width:100%;height:auto}.multifamily-gallery img{aspect-ratio:3/4;object-fit:contain;background:#f2f3f4}.protection-gallery figcaption{padding-bottom:12px}
+
+#selected-work>.pair:not(.secondary) img{height:440px;object-fit:contain;background:#f2f3f4}
+@media(max-width:540px){#selected-work>.pair:not(.secondary) img{height:auto;max-height:480px}}
