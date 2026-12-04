@@ -25,3 +25,5 @@
 
 #selected-work>.pair:not(.secondary) img{height:440px;object-fit:contain;background:#f2f3f4}
 @media(max-width:540px){#selected-work>.pair:not(.secondary) img{height:auto;max-height:480px}}
+
+.hero-resources{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.hero-resources .button{gap:10px;font-size:.875rem;padding:10px 18px;min-height:44px;line-height:1.5}.hero-resources .pdf-label{font-size:.6875rem;letter-spacing:.04em;opacity:.75}
