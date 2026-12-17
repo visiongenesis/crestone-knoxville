@@ -1,0 +1,8 @@
+.cocoa .tn-board{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding-block:clamp(3rem,6vw,6rem);border-top:1px solid var(--rule)}
+.tn-board h2{margin:.5em 0}.tn-board a,.tn-manager,.tn-jump a{color:#414e31;font-weight:650;text-underline-offset:.22em}
+.tn-board a{border-bottom:1px solid #d6d0c1;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}.tn-board small{white-space:nowrap}
+.tn-jump{padding-top:2rem}.tn-manager{display:block;margin-bottom:2.2rem;font-size:1rem}.tn-youtube{display:block;margin-top:.8rem}
+.topic-target{display:block;scroll-margin-top:9rem}
+@media(max-width:760px){.cocoa .tn-board{grid-template-columns:1fr;gap:.8rem}}
+.tn-lessons{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}.tn-lessons figure{margin:0}.tn-lessons video{width:100%;aspect-ratio:16/9;display:block;background:#3f3130;border-radius:.5rem}.tn-lessons figcaption{font-weight:650;margin-top:.5rem}.tn-lessons + .tn-caption{font-size:1rem;line-height:1.55;margin:1rem 0 2rem}.tn-tool{padding-block:2rem}
+@media(max-width:700px){.tn-lessons{grid-template-columns:1fr}}

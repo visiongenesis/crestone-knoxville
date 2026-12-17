@@ -1,0 +1,94 @@
+.estimate-copy {
+  margin-top: 16px;
+  padding: 0 clamp(15px, 2vw, 25px);
+  background: #fffefb;
+  border: 1px solid var(--field);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.estimate-copy > summary {
+  min-height: 46px;
+  padding-block: 12px;
+  font-weight: 650;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.estimate-copy .est-lead,
+.estimate-copy .est-status {
+  padding-bottom: 16px;
+}
+
+.estimate-copy .field {
+  margin-block: 10px;
+}
+
+.estimate-copy .field label {
+  color: var(--green);
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.estimate-copy .field input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  padding: 8px 11px;
+  background: white;
+  font: inherit;
+  font-size: max(16px, 1em);
+}
+
+.estimate-copy .field input[aria-invalid="true"] {
+  border-color: #942d0d;
+}
+
+.estimate-copy .est-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block: 14px;
+  cursor: pointer;
+}
+
+.estimate-copy .est-consent input {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+}
+
+.estimate-copy p {
+  margin-block: 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.estimate-copy .action {
+  max-width: 100%;
+  margin-block: 2px 8px;
+}
+
+.estimate-copy form .small a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.estimate-copy .est-err {
+  color: #942d0d;
+  font-weight: 600;
+}
+
+.estimate-copy .est-err:empty {
+  display: none;
+}
+
+@media print {
+  .estimate-copy {
+    display: none;
+  }
+}

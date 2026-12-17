@@ -1,0 +1,82 @@
+#request .intake-channel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 0 12px;
+}
+
+#request .intake-channel button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+#request .intake-channel button[aria-pressed="true"] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+}
+
+#request #intake-web-fields {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+#request .intake-channel[hidden],
+#request #intake-web-fields[hidden],
+#request #intake-status[hidden],
+#request .err[hidden],
+#request[data-intake="web"] :is(label:has(#town), #review-location),
+#request[data-intake="sms"] #intake-e-first {
+  display: none;
+}
+
+#request .field--check {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 10px;
+}
+
+#request .field--check input {
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  margin-top: 3px;
+  accent-color: var(--deep);
+}
+
+#request :is(.err, #intake-status[data-outcome="error"]) {
+  color: #8e3124;
+}
+
+#request .err {
+  font-size: 14px;
+  margin: 0;
+}
+
+#request #intake-status {
+  background: #f6f1e8;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+#request #intake-status[data-outcome="error"] {
+  background: #f8eee6;
+}
+
+#request #intake-web-fields .hp {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
