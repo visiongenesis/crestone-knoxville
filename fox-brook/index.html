@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fox Brook Lane | Crestone Roofing</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Watch the Crestone crew replace a roof in Knoxville, from the first shingles coming off to the last light of the day.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crestone Roofing">
+<meta property="og:title" content="Fox Brook Lane | From tear-off to dusk">
+<meta property="og:description" content="A day on the roof with the Crestone crew in Knoxville, Tennessee. Watch the 70-second film.">
+<meta property="og:url" content="https://crestoneroofingtn.com/fox-brook/">
+<meta property="og:image" content="https://crestoneroofingtn.com/fox-brook/crew.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Two Crestone roofers installing underlayment at Fox Brook Lane.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/favicon-32.png">
+<style>
+@font-face{font-family:Inter;src:url('/assets/fonts/inter.woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:Poppins;src:url('/assets/fonts/poppins-700.woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1012;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;color-scheme:dark}
+main{width:min(92%,1140px, max(760px, calc((100svh - 254px)*1.77778)));margin:auto;padding:0 0 28px}
+header,.heading,.details,button{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #34383d;padding:18px 0}
+header a,video{display:block}
+header img{display:block;width:auto;height:48px}
+button{font:600 14px Inter,system-ui;gap:9px;cursor:pointer;border:1px solid #51565b;background:none;color:#fff;padding:10px 16px;border-radius:6px;min-height:44px}
+button:hover,button:focus-visible{border-color:#fbb908;color:#fbb908}
+.heading{margin:22px 0 18px;align-items:end;gap:10px}
+h1{font:700 clamp(34px,4.1vw,50px)/1.12 Poppins,system-ui;letter-spacing:-.04em;margin:4px 0 0}
+p{margin:0}
+.place{font-size:12px;font-weight:600;letter-spacing:.13em;color:#fbb908;text-transform:uppercase}
+.duration{font-size:14px;white-space:nowrap;color:#d3d5d6;margin-bottom:4px}
+.player{position:relative;overflow:hidden;border-radius:7px;background:#000}
+video{width:100%;aspect-ratio:16/9}
+#play{position:absolute;inset:0;border:0;padding:0;width:100%;height:100%;color:#121416;justify-content:center;background:linear-gradient(transparent 60%,#0004);border-radius:0}
+#play[hidden],#fallback[hidden]{display:none}
+#play svg{padding:22px 20px 22px 24px;background:#fbb908;border-radius:50%;height:78px;width:78px;box-shadow:0 3px 22px #0005}
+#play:hover svg,#play:focus-visible svg{background:#ffcc3e}
+.details{margin-top:16px;align-items:baseline;gap:10px;flex-wrap:wrap}
+.details strong{font-size:17px;font-weight:600}
+.details span{color:#b4b8bd;font-size:13px}
+a{color:#fbb908}
+#fallback{width:100%;padding:8px;margin-top:10px}
+@media(max-width:680px){main{width:91%;padding-bottom:22px}header{padding:15px 0}header img{height:43px}.heading{margin:26px 0 16px}.place{font-size:10px}.duration{font-size:13px;margin-bottom:2px}#play svg{width:56px;height:56px;padding:16px 14px 16px 18px}.details{margin-top:15px;gap:3px;flex-direction:column}}
+@media(max-height:500px) and (orientation:landscape){main{width:76%}header{padding:6px 0}header img{height:34px}.heading{margin:9px 0}h1{font-size:23px}.place{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="/" aria-label="Crestone Roofing home"><img src="/assets/brand/mark-white.png" alt="Crestone Roofing"></a>
+<button id="copy" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l4-4a5 5 0 0 0-7.07-7.07l-2.3 2.3M14 11a5 5 0 0 0-7.54-.54l-4 4a5 5 0 0 0 7.07 7.07l2.3-2.3"/></svg><span aria-live="polite">Copy link</span></button>
+</header>
+<input id="fallback" aria-label="Video link" readonly hidden>
+<div class="heading"><div><p class="place">Knoxville, Tennessee</p><h1>Fox Brook Lane</h1></div><p class="duration">1:10</p></div>
+<div class="player">
+<video id="film" playsinline controls preload="metadata" poster="crew.jpg" aria-label="Fox Brook Lane roof replacement, with music and no dialogue" src="fox-brook.mp4"><a href="fox-brook.mp4">Open the video</a></video>
+<button id="play" hidden aria-label="Play Fox Brook Lane video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2 22 12 4 22Z"/></svg></button>
+</div>
+<div class="details"><strong>Roof replacement, from tear-off to dusk</strong><span>December 16, 2026</span></div>
+<p id="error" hidden><a href="fox-brook.mp4">Open the video directly</a></p>
+</main>
+<script>
+const film=document.querySelector('#film'), playButton=document.querySelector('#play'), copy=document.querySelector('#copy'), field=document.querySelector('#fallback');
+film.controls=false;playButton.hidden=false;copy.hidden=false;
+const showControls=()=>{film.controls=true;playButton.hidden=true};
+film.addEventListener('play',showControls);
+playButton.onclick=()=>{showControls();film.play().catch(()=>document.querySelector('#error').hidden=false)};
+film.addEventListener('error',()=>{showControls();document.querySelector('#error').hidden=false});
+copy.onclick=async()=>{
+ const address=document.querySelector('meta[property="og:url"]').content;
+ try{await navigator.clipboard.writeText(address);copy.lastElementChild.textContent='Link copied';setTimeout(()=>copy.lastElementChild.textContent='Copy link',2200)}
+ catch{field.hidden=false;field.value=address;field.focus();field.select()}
+};
+</script>
+</body></html>
