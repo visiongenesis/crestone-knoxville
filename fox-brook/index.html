@@ -17,6 +17,7 @@
 <meta property="og:image:alt" content="Two Crestone roofers installing underlayment at Fox Brook Lane.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon-32.png">
+<link rel="preload" as="image" href="cover.webp" fetchpriority="high">
 <style>
 @font-face{font-family:Inter;src:url('/assets/fonts/inter.woff2');font-weight:400 600;font-display:swap}
 @font-face{font-family:Poppins;src:url('/assets/fonts/poppins-700.woff2');font-weight:700;font-display:swap}
@@ -58,7 +59,10 @@ a{color:#fbb908}
 <input id="fallback" aria-label="Video link" readonly hidden>
 <div class="heading"><div><p class="place">Knoxville, Tennessee</p><h1>Fox Brook Lane</h1></div><p class="duration">1:10</p></div>
 <div class="player">
-<video id="film" playsinline controls preload="metadata" poster="crew.jpg" aria-label="Fox Brook Lane roof replacement, with music and no dialogue" src="fox-brook.mp4"><a href="fox-brook.mp4">Open the video</a></video>
+<video id="film" playsinline controls preload="metadata" poster="cover.webp" aria-label="Fox Brook Lane roof replacement, with music and no dialogue">
+<source src="fox-hd.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"' media="(max-width: 1024px), (pointer: coarse)">
+<source src="fox-brook.mp4" type="video/mp4">
+<a href="fox-brook.mp4">Open the video</a></video>
 <button id="play" hidden aria-label="Play Fox Brook Lane video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2 22 12 4 22Z"/></svg></button>
 </div>
 <div class="details"><strong>Roof replacement, from tear-off to dusk</strong><span>December 16, 2026</span></div>
@@ -66,11 +70,21 @@ a{color:#fbb908}
 </main>
 <script>
 const film=document.querySelector('#film'), playButton=document.querySelector('#play'), copy=document.querySelector('#copy'), field=document.querySelector('#fallback');
+const efficient=film.querySelector('source');
+if(!navigator.connection?.saveData && matchMedia(efficient.media).matches && film.canPlayType(efficient.type))film.preload='auto';
 film.controls=false;playButton.hidden=false;copy.hidden=false;
 const showControls=()=>{film.controls=true;playButton.hidden=true};
 film.addEventListener('play',showControls);
 playButton.onclick=()=>{showControls();film.play().catch(()=>document.querySelector('#error').hidden=false)};
-film.addEventListener('error',()=>{showControls();document.querySelector('#error').hidden=false});
+film.addEventListener('error',()=>{
+ if(film.currentSrc.endsWith('/fox-hd.mp4')){
+  const resume=playButton.hidden;
+  film.src='fox-brook.mp4';
+  if(resume)film.play().catch(showControls);
+  return;
+ }
+ showControls();document.querySelector('#error').hidden=false;
+});
 copy.onclick=async()=>{
  const address=document.querySelector('meta[property="og:url"]').content;
  try{await navigator.clipboard.writeText(address);copy.lastElementChild.textContent='Link copied';setTimeout(()=>copy.lastElementChild.textContent='Copy link',2200)}
