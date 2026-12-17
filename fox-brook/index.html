@@ -23,7 +23,7 @@
 @font-face{font-family:Poppins;src:url('/assets/fonts/poppins-700.woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#0e1012;color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;color-scheme:dark}
-main{width:min(92%,1140px, max(760px, calc((100svh - 254px)*1.77778)));margin:auto;padding:0 0 28px}
+main{width:min(92%,1140px, max(760px, calc((100svh - 402px)*1.77778)));margin:auto;padding:0 0 28px}
 header,.heading,.details,button{display:flex;align-items:center;justify-content:space-between}
 header{border-bottom:1px solid #34383d;padding:18px 0}
 header a,video{display:block}
@@ -48,6 +48,17 @@ a{color:#fbb908}
 #fallback{width:100%;padding:8px;margin-top:10px}
 @media(max-width:680px){main{width:91%;padding-bottom:22px}header{padding:15px 0}header img{height:43px}.heading{margin:26px 0 16px}.place{font-size:10px}.duration{font-size:13px;margin-bottom:2px}#play svg{width:56px;height:56px;padding:16px 14px 16px 18px}.details{margin-top:15px;gap:3px;flex-direction:column}}
 @media(max-height:500px) and (orientation:landscape){main{width:76%}header{padding:6px 0}header img{height:34px}.heading{margin:9px 0}h1{font-size:23px}.place{display:none}}
+
+.privacy{margin-top:18px;color:#b4b8bd;font-size:13px}.privacy summary{cursor:pointer;width:fit-content}
+@media(max-width:360px){.heading{margin:14px 0 12px}h1{font-size:28px}.details strong{font-size:15px}}
+.next{border-top:1px solid #34383d;margin-top:20px;padding-top:20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.next h2{margin:0 0 5px;font:700 23px/1.2 Poppins,system-ui;letter-spacing:-.025em}
+.next p{color:#d1d5d8;font-size:15px;max-width:48ch}
+.actions{display:grid;gap:8px;flex:none}
+.actions a{display:block;text-decoration:none;text-align:center;border-radius:6px;font-weight:600;font-size:15px;padding:11px 16px;min-height:46px;border:1px solid #62676b;color:white}
+.actions a:first-child{background:#fbb908;border-color:#fbb908;color:#101214}
+.actions a:hover,.actions a:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:720px){.next{display:grid;gap:16px}.next h2{font-size:22px}.actions a{padding-inline:9px}}
 </style>
 </head>
 <body>
@@ -67,6 +78,12 @@ a{color:#fbb908}
 </div>
 <div class="details"><strong>Roof replacement, from tear-off to dusk</strong><span>December 16, 2026</span></div>
 <p id="error" hidden><a href="fox-brook.mp4">Open the video directly</a></p>
+<section class="next" aria-labelledby="next-title">
+<div><h2 id="next-title">Still on your original roof?</h2><p>We’ll take a look for free, show you photos and explain what needs attention and what can wait.</p></div>
+<div class="actions"><a id="inspect" href="/free-roof-inspection/#book">Request a free roof inspection</a>
+<a id="call" href="tel:+18655670233">Call (865) 567-0233</a></div>
+</section>
+<details class="privacy"><summary>Privacy</summary>We use Google Analytics to measure visits, video plays and button taps on this page. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a> · <a href="https://tools.google.com/dlpage/gaoptout">Opt out</a> · <a href="/privacy/">Our privacy policy</a></details>
 </main>
 <script>
 const film=document.querySelector('#film'), playButton=document.querySelector('#play'), copy=document.querySelector('#copy'), field=document.querySelector('#fallback');
@@ -90,5 +107,28 @@ copy.onclick=async()=>{
  try{await navigator.clipboard.writeText(address);copy.lastElementChild.textContent='Link copied';setTimeout(()=>copy.lastElementChild.textContent='Copy link',2200)}
  catch{field.hidden=false;field.value=address;field.focus();field.select()}
 };
+
+const campaign=new URLSearchParams(location.search);
+const fromCard=['utm_source','utm_medium','utm_campaign'].every(k=>campaign.get(k)===new URLSearchParams('utm_source=postcard&utm_medium=print&utm_campaign=fox_brook').get(k));
+const inspectLink=document.querySelector('#inspect');
+if(fromCard)inspectLink.search='utm_source=postcard&utm_medium=print&utm_campaign=fox_brook';
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+const measurement='G-JDC4YN93ED';
+const optedOut=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
+if(!optedOut){
+ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ const cleanUrl=location.origin+location.pathname+(fromCard?'?utm_source=postcard&utm_medium=print&utm_campaign=fox_brook':'');
+ gtag('config',measurement,{page_location:cleanUrl,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false});
+ const tag=document.createElement('script');tag.async=true;tag.fetchPriority='low';
+ tag.src='https://www.googletagmanager.com/gtag/js?id='+measurement;
+ document.head.appendChild(tag);
+}
+function metric(name){if(!optedOut)gtag('event',name,{send_to:measurement,film:'fox_brook',entry:fromCard?'postcard':'other'})}
+film.addEventListener('playing',()=>metric('fox_brook_play'),{once:true});
+film.addEventListener('ended',()=>metric('fox_brook_complete'),{once:true});
+inspectLink.addEventListener('click',()=>metric('fox_brook_inspection_click'));
+document.querySelector('#call').addEventListener('click',()=>metric('fox_brook_call_click'));
 </script>
 </body></html>

@@ -82,5 +82,15 @@
 <script src="../assets/site.js?v=bc0d773d60" defer></script>
 <script src="../assets/redesign.js?v=21ba7b2067" defer></script>
 <script src="../assets/chat.js?v=bc2aae86bc" defer></script>
+<script>
+if(location.search==='?utm_source=postcard&utm_medium=print&utm_campaign=fox_brook'){
+ const form=document.querySelector('#book form[action^="https://formspree.io/"]');
+ if(form){
+  const source=document.createElement('input');
+  source.type='hidden';source.name='campaign';source.value='Fox Brook | postcard | print';
+  form.appendChild(source);
+ }
+}
+</script>
 </body>
 </html>
