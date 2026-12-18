@@ -1,0 +1,37 @@
+.roof-path{background:var(--paper);color:var(--text)}
+.roof-path .path-grid{width:89%;max-width:1290px;margin:auto;padding:clamp(46px,5.2vw,80px) 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:6%;align-items:start}
+.roof-path .path-intro{grid-column:1;grid-row:1}
+.roof-path .path-intro h2{font-size:clamp(41px,4.15vw,65px);line-height:1.045;letter-spacing:-.041em;margin:0;text-wrap:balance}
+.roof-path .path-intro .eyebrow,#roof-rundown .eyebrow{font-size:clamp(12px,1.13vw,16px);letter-spacing:.13em;margin:0 0 1.12em}
+.roof-path .path-intro .promise-line{font-size:clamp(19px,1.7vw,26px);line-height:1.38;letter-spacing:-.03em;margin:1em 0 0;max-width:22em}
+.roof-path .path-actions{grid-column:1;grid-row:2;align-self:start;margin-top:1.5em}
+.roof-path .path-actions .plan-access{display:inline-block;color:var(--forest);font-weight:600;font-size:.88em;margin-top:1.25em;text-decoration:underline;text-underline-offset:4px}
+.roof-path .path-grid{grid-template-rows:auto 1fr}
+.roof-path ol{grid-column:2;grid-row:1/3;list-style:none;padding:0;margin:0}
+.roof-path li{position:relative;padding:1em 0 1em 3.25em;border-top:1px solid var(--rule);font-size:clamp(17px,1.36vw,20px)}
+.roof-path li:first-child{border:0;padding-top:0}
+.roof-path li:last-child{padding-bottom:0}
+.roof-path .step-n{position:absolute;left:0;display:grid;place-items:center;width:1.78em;height:1.78em;background:var(--forest);color:var(--cream);font:500 1.17em/1 var(--body);border-radius:50%}
+.roof-path li h3{font-size:clamp(25px,2vw,31px);line-height:1.12;margin:0 0 .27em;letter-spacing:-.034em}
+.roof-path li p{margin:0;line-height:1.39;letter-spacing:-.018em;text-wrap:pretty}
+.roof-path li a,#roof-rundown .reach a{color:var(--forest);font-weight:650;text-decoration:underline;text-underline-offset:.15em}
+.roof-path li a:hover,#roof-rundown .reach a:hover{color:#834b0a}
+#roof-rundown{padding-block:clamp(34px,4vw,62px)}
+#roof-rundown .rundown-films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin:1.5em 0 1em}
+#roof-rundown figure{margin:0}
+#roof-rundown video{display:block;width:100%;aspect-ratio:16/9;background:#102e2d;border-radius:8px}
+#roof-rundown figcaption{font-size:clamp(18px,1.44vw,23px);font-weight:650;line-height:1.25;margin:.65em 0 0}
+#roof-rundown figcaption span{display:block;font-size:15px;color:var(--forest);margin-top:.3em;font-weight:550}
+#roof-rundown .reach{margin:1.1em 0 1.6em}
+#roof-rundown .tn-caption{font-size:clamp(15px,1.17vw,18px);line-height:1.45;margin:0}
+@media(max-width:920px){
+.roof-path .path-grid{display:flex;flex-direction:column;gap:1.65em;max-width:680px}
+.roof-path .path-intro h2{font-size:clamp(35px,7.7vw,52px);max-width:18em}
+.roof-path .path-intro .promise-line{font-size:clamp(18px,3.6vw,21px);margin-top:.76em;max-width:none}
+.roof-path .path-actions{margin:0}
+.roof-path li{padding-left:2.65em}
+.roof-path .step-n{font-size:1.08em}
+#roof-rundown .rundown-films{grid-template-columns:1fr;gap:1.5em;max-width:640px;margin-inline:auto}
+}
+@media(max-width:420px){.roof-path .rrv-actions{gap:1em;font-size:16px}.roof-path .rrv-actions .action{font-size:16px;padding:.78em .84em}.roof-path .path-actions .plan-access{font-size:15px}.roof-path li h3{font-size:24px}}
+html:has(#roof-rundown:target,#rrv-guides-title:target,#how-it-works:target){scroll-behavior:auto}
