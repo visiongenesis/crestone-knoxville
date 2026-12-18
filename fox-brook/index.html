@@ -71,13 +71,13 @@ a{color:#fbb908}
 <div class="heading"><div><p class="place">Knoxville, Tennessee</p><h1>Fox Brook Lane</h1></div><p class="duration">1:10</p></div>
 <div class="player">
 <video id="film" playsinline controls preload="metadata" poster="cover.webp" aria-label="Fox Brook Lane roof replacement, with music and no dialogue">
-<source src="fox-hd.mp4?v=20261217b" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"' media="(max-width: 1024px), (pointer: coarse)">
-<source src="fox-brook.mp4?v=20261217b" type="video/mp4">
-<a href="fox-brook.mp4?v=20261217b">Open the video</a></video>
+<source src="fox-hd.mp4?v=20261218a" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"' media="(max-width: 1024px), (pointer: coarse)">
+<source src="fox-brook.mp4?v=20261218a" type="video/mp4">
+<a href="fox-brook.mp4?v=20261218a">Open the video</a></video>
 <button id="play" hidden aria-label="Play Fox Brook Lane video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2 22 12 4 22Z"/></svg></button>
 </div>
 <div class="details"><strong>A new roof in one day. Snow the next.</strong><span>December 16–17, 2026</span></div>
-<p id="error" hidden><a href="fox-brook.mp4?v=20261217b">Open the video directly</a></p>
+<p id="error" hidden><a href="fox-brook.mp4?v=20261218a">Open the video directly</a></p>
 <section class="next" aria-labelledby="next-title">
 <div><h2 id="next-title">Still on your original roof?</h2><p>We’ll take a look for free, show you photos and explain what needs attention and what can wait.</p></div>
 <div class="actions"><a id="inspect" href="/free-roof-inspection/#book">Request a free roof inspection</a>
@@ -96,7 +96,7 @@ playButton.onclick=()=>{showControls();film.play().catch(()=>document.querySelec
 film.addEventListener('error',()=>{
  if(new URL(film.currentSrc,location.href).pathname.endsWith('/fox-hd.mp4')){
   const resume=playButton.hidden;
-  film.src='fox-brook.mp4?v=20261217b';
+  film.src='fox-brook.mp4?v=20261218a';
   if(resume)film.play().catch(showControls);
   return;
  }
