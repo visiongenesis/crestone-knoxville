@@ -1,0 +1,67 @@
+.consult{padding:clamp(44px,5.8vw,88px) 0;background:var(--cream);scroll-margin-top:12px}
+.consult [hidden],.phone-link[hidden]{display:none!important}
+.plan-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,6vw,95px);align-items:start}
+.plan-intro{padding-top:16px}
+.plan-intro h2{max-width:14ch}
+.plan-intro p:not(.eyebrow){max-width:35ch}
+.consult a{color:#454e32;font-weight:640;text-decoration:underline;text-underline-offset:4px}
+.consult .plan-urgent{border-top:1px solid var(--rule);padding-top:1em;font-size:.9em}
+.consult .switch{font-size:.88em}
+.plan-card{background:white;border:1px solid #d7d1c4;border-radius:14px;padding:clamp(21px,3.1vw,46px);box-shadow:0 12px 34px #352d2010;color:#392d2a;font-size:clamp(16px,1.2vw,19px);line-height:1.45;letter-spacing:-.012em;min-width:0}
+.plan-card fieldset{padding:0;border:0;margin:0;min-width:0}
+.plan-card legend{display:block;width:100%;margin:0 0 .65em;font:400 clamp(28px,2.8vw,42px)/1.07 var(--serif);letter-spacing:-.03em;padding:0;scroll-margin-top:70px}
+.plan-card legend:focus,#sent:focus{outline:none}
+.plan-progress,.plan-nav{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.plan-progress{font-size:13px;font-weight:700;text-transform:uppercase;color:#515b3f;letter-spacing:.09em;margin-bottom:1.25em}
+.meter{width:33%;height:4px;background:#e8e4da}
+.meter i{background:#64704e;display:block;height:100%}
+.plan-pair,.plan-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.plan-choices{gap:9px}
+.plan-choices label,.confirm{display:flex;gap:9px;align-items:center;font-size:.94em;font-weight:560;cursor:pointer}
+.plan-choices label{border:1px solid #b6ad9f;border-radius:8px;line-height:1.24;padding:12px;min-height:54px}
+.plan-choices label:has(:checked){border-color:#505a3b;background:#f0f3e8;box-shadow:inset 0 0 0 1px #505a3b}
+.plan-card :is(input[type=radio],input[type=checkbox]){accent-color:#475136;flex:none;width:18px;height:18px;margin:0}
+.plan-card .pf{display:block;font-weight:610;margin-top:15px;font-size:.94em}
+.pf small{font-size:.85em;color:#655c53;font-weight:410}
+.plan-card .pf :is(input,select,textarea){display:block;width:100%;min-width:0;min-height:46px;max-width:100%;margin-top:6px;padding:10px 11px;border:1px solid #aca597;background:#fff;color:#302723;border-radius:6px;font:400 16px/1.35 var(--body);letter-spacing:-.01em;resize:vertical}
+.plan-card :is(input,textarea,select):focus-visible{outline:3px solid #b77b15;outline-offset:2px}
+.plan-card .plan-small,.plan-card .plan-hint,.range-panel p{font-size:.88em;font-weight:410;color:#5d544d;margin:9px 0 0}
+.plan-card .plan-hint{margin-top:16px}
+.plan-card .confirm{align-items:start;margin-top:20px}
+.plan-card .confirm input{margin-top:3px}
+.plan-nav{margin-top:1.45em}
+.plan-nav button{cursor:pointer;min-height:46px}
+.plan-nav #previous{background:none;border:0;font:inherit;font-weight:600;color:#465031;padding:0}
+.plan-nav .action{margin-left:auto;font-size:16px;letter-spacing:-.01em;padding:14px 22px}
+.plan-card .alert{margin-top:16px;color:#792c17;border-left:3px solid currentColor;padding-left:1em}
+.alert a{color:inherit}
+.range-panel,#preview-plan{background:#f3f3e9;border-radius:8px;padding:18px;margin-top:1.2em;overflow-wrap:anywhere}
+#preview-plan{font-size:.91em;margin:0 0 .4em}
+#planning span{font-weight:620;color:#465031;font-size:.9em}
+#planning strong{font:400 clamp(28px,2.7vw,43px)/1.2 var(--serif);display:block;margin:.16em 0;letter-spacing:-.025em}
+.range-panel details{border-top:1px solid var(--rule);padding-top:12px;margin-top:16px}
+.range-panel summary{font-weight:600;cursor:pointer}
+.range-panel a{display:inline-block;font-size:.87em;margin-top:10px}
+.range-panel #monthly{font-weight:600;color:#37442e}
+.rrv-herocopy .phone-alt{margin-top:1.25em;font-size:.83em;line-height:1.5}
+.rrv-herocopy .phone-alt a{color:#f8d295;text-decoration:underline;text-underline-offset:4px}
+.rrv-hero .rrv-actions .action,.rrv-close .rrv-actions .action{font-size:clamp(16px,1.25vw,20px)}
+.rrv-home .plan-access{display:inline-block;font-weight:600;color:#454e32;font-size:.88em;text-decoration:underline;text-underline-offset:4px;margin-top:.95em}
+#calc-result .phone-link{display:block;font-size:clamp(16px,1.18vw,20px);color:#fff5cf;font-weight:620;border-top:1px solid #ffffff50;padding-top:15px;margin-top:18px;text-decoration:underline;text-underline-offset:4px;line-height:1.45}
+.local-plan{background:#f2f0e7;color:#3f3130;border-block:1px solid #ddd7cb}
+.local-plan>div{width:88%;max-width:1250px;display:flex;justify-content:space-between;align-items:center;gap:32px;margin:auto;padding-block:clamp(30px,4.4vw,68px)}
+.local-plan h2{font:400 clamp(32px,3.24vw,50px)/1.08 var(--serif,Georgia,serif);margin-bottom:10px;letter-spacing:-.033em;color:#3f3130}
+.local-plan p{margin:0;max-width:57ch;font-size:clamp(17px,1.38vw,21px);line-height:1.45}
+.local-plan .action{flex-shrink:0}
+@media(max-width:960px){.plan-grid{grid-template-columns:1fr;gap:26px;max-width:740px}.plan-intro{padding:0}.plan-intro h2{max-width:22ch}.plan-intro p:not(.eyebrow){max-width:60ch}.plan-intro .plan-urgent{margin-bottom:.65em}.local-plan>div{flex-direction:column;align-items:start;gap:20px}}
+@media(max-width:600px){.plan-grid{width:91%}.plan-intro{padding-inline:5px}.plan-card{padding:21px 16px}.plan-pair{grid-template-columns:1fr}.plan-choices label{padding:10px;gap:7px;font-size:15px}.plan-nav .action{padding:14px 15px;font-size:15px}.plan-nav{gap:8px}.plan-nav #previous{font-size:15px}.consult{padding-block:36px}.range-panel{padding:14px}.plan-card :is(input,textarea,select,button){scroll-margin:80px 0 120px}.local-plan>div{width:89%}}
+@media(max-width:369px){.plan-choices{grid-template-columns:1fr}.plan-nav{flex-wrap:wrap}.plan-nav .action{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.consult,.local-plan,.phone-link{display:none!important}}
+.plan-card .pf select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23454e32' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px;cursor:pointer;text-overflow:ellipsis;height:48px}
+.plan-card .pf input{appearance:none;-webkit-appearance:none}
+.plan-card .pf :is(input,select,textarea){scroll-margin-block:105px}
+.plan-card #quote-recap{border-left:3px solid #637149;padding:4px 0 4px 13px;margin-bottom:18px;font-weight:600;color:#454e32}
+#consult-form :disabled{cursor:progress}
+.plan-card .confirm input{min-width:18px}
+#plan a[href^="tel:"]{white-space:nowrap}
