@@ -11,7 +11,7 @@
  sky.onplay=sky.onpause=sync;
  reduced.onchange=()=>{if(reduced.matches)sky.pause()};
  if(!reduced.matches&&!navigator.connection?.saveData&&!new URLSearchParams(location.search).has('still')){
-   sky.currentTime=41.3;play()
+   play()
  }
  $('[data-open="movie"]').addEventListener('click',()=>{resume=!sky.paused;sky.pause();big.currentTime=0});
  movie.addEventListener('close',()=>{if(resume)play()});
