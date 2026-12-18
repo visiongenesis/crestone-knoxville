@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fox Brook Lane | Crestone</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Watch the Crestone crew replace a roof in Knoxville, from the first shingles coming off to the last light of the day.">
+<meta name="description" content="Watch Crestone replace this Knoxville roof in one day, then see it under fresh snow the next day.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crestone">
-<meta property="og:title" content="Fox Brook Lane | From tear-off to dusk">
-<meta property="og:description" content="A day on the roof with the Crestone crew in Knoxville, Tennessee. Watch the 70-second film.">
+<meta property="og:title" content="Fox Brook Lane | A new roof before the snow">
+<meta property="og:description" content="A new roof in one day. Snow the next. Watch the 70-second film from Knoxville, Tennessee.">
 <meta property="og:url" content="https://crestoneroofingtn.com/fox-brook/">
 <meta property="og:image" content="https://crestoneroofingtn.com/fox-brook/crew.jpg">
 <meta property="og:image:width" content="1920">
@@ -71,13 +71,13 @@ a{color:#fbb908}
 <div class="heading"><div><p class="place">Knoxville, Tennessee</p><h1>Fox Brook Lane</h1></div><p class="duration">1:10</p></div>
 <div class="player">
 <video id="film" playsinline controls preload="metadata" poster="cover.webp" aria-label="Fox Brook Lane roof replacement, with music and no dialogue">
-<source src="fox-hd.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"' media="(max-width: 1024px), (pointer: coarse)">
-<source src="fox-brook.mp4" type="video/mp4">
-<a href="fox-brook.mp4">Open the video</a></video>
+<source src="fox-hd.mp4?v=20261217" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"' media="(max-width: 1024px), (pointer: coarse)">
+<source src="fox-brook.mp4?v=20261217" type="video/mp4">
+<a href="fox-brook.mp4?v=20261217">Open the video</a></video>
 <button id="play" hidden aria-label="Play Fox Brook Lane video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2 22 12 4 22Z"/></svg></button>
 </div>
-<div class="details"><strong>Roof replacement, from tear-off to dusk</strong><span>December 16, 2026</span></div>
-<p id="error" hidden><a href="fox-brook.mp4">Open the video directly</a></p>
+<div class="details"><strong>A new roof in one day. Snow the next.</strong><span>December 16–17, 2026</span></div>
+<p id="error" hidden><a href="fox-brook.mp4?v=20261217">Open the video directly</a></p>
 <section class="next" aria-labelledby="next-title">
 <div><h2 id="next-title">Still on your original roof?</h2><p>We’ll take a look for free, show you photos and explain what needs attention and what can wait.</p></div>
 <div class="actions"><a id="inspect" href="/free-roof-inspection/#book">Request a free roof inspection</a>
@@ -94,9 +94,9 @@ const showControls=()=>{film.controls=true;playButton.hidden=true};
 film.addEventListener('play',showControls);
 playButton.onclick=()=>{showControls();film.play().catch(()=>document.querySelector('#error').hidden=false)};
 film.addEventListener('error',()=>{
- if(film.currentSrc.endsWith('/fox-hd.mp4')){
+ if(new URL(film.currentSrc,location.href).pathname.endsWith('/fox-hd.mp4')){
   const resume=playButton.hidden;
-  film.src='fox-brook.mp4';
+  film.src='fox-brook.mp4?v=20261217';
   if(resume)film.play().catch(showControls);
   return;
  }
