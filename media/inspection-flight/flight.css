@@ -1,0 +1,35 @@
+.inside main .inspection-hero .hero-grid{width:min(100%,1690px);margin:auto;align-items:center;grid-template-columns:40% 60%}
+.inside main .inspection-hero .intro-copy{padding:2.8vw 3vw 2.8vw min(5vw,85px)}
+.inside main .inspection-hero h1{font-size:clamp(42px,4.12vw,70px);line-height:1.03}
+.inside main .inspection-hero h1 em{display:block}
+.inside main .inspection-hero .eyebrow{font-size:clamp(11px,.88vw,15px);letter-spacing:.11em}
+.inside main .inspection-hero .lede{font-size:clamp(17px,1.31vw,22px)}
+.inside main .inspection-hero+.voices{padding-top:clamp(44px,5vw,82px)}
+.inside main .flight-frame{position:relative;isolation:isolate;background:#14201e;overflow:hidden;aspect-ratio:16/9;width:100%;min-width:0}
+.flight-frame video{display:block;width:100%;height:100%;object-fit:contain}
+.flight-frame .flight-toggle:not([hidden]){display:grid;place-content:center;position:absolute;right:1.6%;bottom:2.8%;width:44px;height:44px;margin:0;padding:0;background:#0c1717d9;border:1px solid #ffffffb8;color:white;border-radius:50%;cursor:pointer;z-index:2}
+.flight-toggle:focus-visible{outline:3px solid #ffbe44;outline-offset:2px}
+.flight-toggle:hover{color:#ffca66}
+.flight-toggle:not(.playing) .pause,.flight-toggle.playing .play{display:none}
+@media(max-width:1000px){
+ .inside main .inspection-hero .hero-grid{grid-template-columns:1fr}
+ .inside main .inspection-hero .intro-copy{padding:30px 5.5%}
+ .inside main .inspection-hero .lede{max-width:39em;margin:.85em 0 1.1em}
+ .inside main .inspection-hero h1 em{display:inline}
+}
+@media(max-width:600px){
+ .inside main .inspection-hero .intro-copy{padding:24px 5.5%}
+ .inside main .inspection-hero h1{font-size:clamp(35px,9.3vw,46px)}
+ .inside main .inspection-hero .eyebrow{margin-bottom:.85em;letter-spacing:.09em}
+ .inside main .inspection-hero .lede{font-size:16px}
+ .inside main .flight-frame{aspect-ratio:4/5}
+ .flight-frame .flight-toggle:not([hidden]){right:6px;bottom:5px}
+}
+@media(max-width:1000px){
+ .inside main .inspection-hero .flight-frame{order:-1}
+}
+@media(min-width:1001px) and (max-width:1250px){
+ .inside main .inspection-hero .intro-copy{padding-block:1.5vw}
+ .inside main .inspection-hero .eyebrow{margin-bottom:10px}
+ .inside main .inspection-hero .lede{margin:.8em 0 1.05em}
+}
