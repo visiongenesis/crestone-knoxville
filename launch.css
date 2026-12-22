@@ -6,3 +6,13 @@
 @media(max-width:760px){.cocoa .tn-board{grid-template-columns:1fr;gap:.8rem}}
 .tn-lessons{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}.tn-lessons figure{margin:0}.tn-lessons video{width:100%;aspect-ratio:16/9;display:block;background:#3f3130;border-radius:.5rem}.tn-lessons figcaption{font-weight:650;margin-top:.5rem}.tn-lessons + .tn-caption{font-size:1rem;line-height:1.55;margin:1rem 0 2rem}.tn-tool{padding-block:2rem}
 @media(max-width:700px){.tn-lessons{grid-template-columns:1fr}}
+
+/* Facebook follow links, homepage and shared footer */
+.cr-home-follow{display:flex;gap:10px clamp(16px,1.55vw,26px);align-items:center;flex-wrap:wrap;margin-top:clamp(14px,1.5vw,24px)}
+.welcome .cr-home-follow .rrv-shortcut{margin:0}
+.welcome .cr-facebook,.base .footcols a.cr-facebook{display:inline-flex;align-items:center;justify-content:center;gap:.48em;line-height:1.2;min-height:44px;padding:.52em .8em;border:1px solid #c5d5ee;border-radius:.55em;background:#fff;color:#16498e;font-weight:700;font-size:clamp(14px,1.18vw,18px);letter-spacing:-.02em;text-decoration:none;box-sizing:border-box}
+.cr-facebook svg{width:1.42em;height:1.42em;flex:none}
+.base .footcols a.cr-facebook{font-size:14px;margin:16px 0 0;padding:.5em .65em}
+.welcome .cr-facebook:hover,.base .footcols a.cr-facebook:hover{background:#edf4ff;border-color:#0866ff;color:#123d7a;text-decoration:underline;text-underline-offset:3px}
+.cr-facebook:focus-visible{outline:3px solid #eaa51e;outline-offset:3px}
+@media(max-width:760px){.welcome .cr-facebook{font-size:16px}.cr-home-follow{row-gap:14px}}
