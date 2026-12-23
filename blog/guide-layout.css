@@ -1,0 +1,108 @@
+.library .guide-hero .hero-grid {
+  align-items: center;
+}
+
+.library .guide-hero .hero-media img {
+  aspect-ratio: 4 / 3;
+}
+
+.library .guide-hero .hero-media figcaption {
+  margin-top: .5rem;
+}
+
+.library .guide-hero .hero-media figcaption a {
+  color: inherit;
+}
+
+main.library article.guide-content {
+  padding-top: clamp(1.75rem, 3.5vw, 3.25rem);
+}
+
+.library .guide-content .guide-callout {
+  margin: 2rem 0;
+  padding: 1.25rem 1.4rem;
+  border-inline-start: 3px solid var(--forest);
+  background: #e7ece3;
+}
+
+.library .guide-content .guide-callout p {
+  margin: 0;
+}
+
+.library .guide-cite {
+  font-size: .72em;
+  vertical-align: super;
+  line-height: 0;
+}
+
+.library .guide-block {
+  margin-block: clamp(2rem, 5vw, 4rem);
+}
+
+.library .guide-block h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+}
+
+.library .guide-answers details {
+  border-bottom: 1px solid var(--library-line);
+  padding: .85rem 0;
+}
+
+.library .guide-answers details:first-of-type {
+  border-top: 1px solid var(--library-line);
+}
+
+.library .guide-answers summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.library .guide-answers details p {
+  margin: .65rem 0 0;
+}
+
+.library .guide-inspection {
+  background: #e7ece3;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border-radius: .4rem;
+}
+
+.library .guide-inspection .guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem 1.25rem;
+}
+
+.library .guide-sources {
+  color: var(--library-muted);
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+
+.library .guide-about {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--library-line);
+}
+
+.library .guide-about h2 {
+  font-size: 1.45rem;
+}
+
+.library .guide-card-image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.library .guide-source-list a,
+.library .guide-about a {
+  color: var(--forest);
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .library .guide-hero .hero-media img {
+    aspect-ratio: 3 / 2;
+  }
+}
