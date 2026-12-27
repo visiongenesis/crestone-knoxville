@@ -17,6 +17,47 @@
   let pending = false;
   let received = false;
   let returnTo = null;
+  let sentReason, unseen = '';
+  let closedDuringSend = false;
+
+  // Never reuse an abandoned web request or a prepared SMS in a new dialog.
+  function clearDraft() {
+    const selected = reason.value;
+    compose.reset();
+    reason.value = selected;
+    get('#draft').hidden = true;
+    get('#msg').textContent = '';
+    get('#sendtext').removeAttribute('href');
+    clearValidation();
+    // A pending request keeps its opaque key until its one acknowledgment.
+    attribution.reopen(!pending);
+  }
+
+  // main.js prepares the clicked opener first. Keep a pending request distinct.
+  function focusStatus() {
+    if (!dialog.open) return;
+    status.focus({ preventScroll: true });
+    const body = get('.dialog-body');
+    dialog.scrollTop = 0;
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function deliveryView(title, message, outcome) {
+    compose.hidden = get('#routing').hidden = true;
+    get('.intake-channel').hidden = get('#intake-help').hidden = true;
+    get('#requesttitle').textContent = title;
+    showStatus(message, outcome);
+    focusStatus();
+  }
+
+  function sendingView() {
+    deliveryView('Sending your request', 'Please wait for confirmation. Closing this window will not cancel the request.', 'pending');
+  }
+
+  function restoreReason() {
+    reason.value = sentReason;
+    reason.dispatchEvent(new Event('change'));
+  }
 
   // One page only. Never copy URL text into the packet. Keep this registry in sync with intake.
   function campaign() {
@@ -103,6 +144,13 @@
   }
 
   function updateSecondOpinionHint() {
+    if (reason.value === 'Leak or repair') {
+      const call = document.createElement('a');
+      call.href = 'tel:+18655670233';
+      call.textContent = 'Call (865) 567-0233 first.';
+      get('#routing').replaceChildren('Water coming in now? ', call);
+      return;
+    }
     if (reason.value !== 'Second opinion') return;
     const firstStep = dialog.dataset.intake === 'web' ? 'Send these details first.' : 'Text us first.';
     get('#routing').textContent = firstStep +
@@ -128,8 +176,11 @@
     town.disabled = web;
     compose.noValidate = web;
     get('#intake-help').textContent = web
-      ? 'Send your request and we’ll follow up to confirm the next step.'
+      ? 'We’ll follow up to confirm the next step. Closing clears your draft.'
       : 'You’ll see your text before you send it to Crestone.';
+    if (web && town.value.trim()) {
+      get('#intake-help').append(' Your town or ZIP from the text draft is included. Choose Text message to edit or clear it.');
+    }
     get('#intake-submit-label').textContent = web ? 'Send request' : 'Review message';
     for (const control of controls) {
       control.setAttribute('aria-pressed', String(control.dataset.intakeMode === mode));
@@ -146,19 +197,30 @@
   }
 
   function startRequest() {
-    if (pending) return;
-    attribution.reopen(received);
-    if (received) {
-      // Reset the completed submission without discarding this opener's reason.
-      const nextReason = reason.value;
-      compose.reset();
-      reason.value = nextReason;
-      reason.dispatchEvent(new Event('change'));
-      received = false;
+    // The browser can dispatch close after a second opener has already run.
+    clearDraft();
+    if (pending) {
+      closedDuringSend = true;
+      restoreReason();
+      sendingView();
+      return;
     }
+    if (unseen === 'success') {
+      unseen = '';
+      deliveryView('Previous request received', 'We’ll follow up to confirm the next step. No need to resend. For a different request, close and reopen this form.', 'success');
+      return;
+    }
+    const previousError = unseen;
+    unseen = '';
+    received = false;
+    compose.hidden = false;
     get('.intake-channel').hidden = false;
     get('#intake-help').hidden = false;
     choose('web');
+    if (previousError) {
+      showStatus(previousError, 'error');
+      focusStatus();
+    }
   }
 
   document.addEventListener('click', event => {
@@ -174,7 +236,7 @@
     compose.hidden = false;
     dialog.showModal();
     startRequest();
-    get('.dialog-body').scrollTop = 0;
+    if (status.hidden) get('.dialog-body').scrollTop = 0;
     return true;
   }
 
@@ -189,8 +251,17 @@
   });
 
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    if (pending) closedDuringSend = true;
+    clearDraft();
     returnTo?.focus({ preventScroll: true });
     returnTo = null;
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (dialog.open) dialog.close();
+    if (pending) closedDuringSend = true;
+    clearDraft();
   });
 
   // The old direct booking URL still opens the request on navigation.
@@ -224,7 +295,6 @@
     if (!validate()) return;
 
     const firstName = first.value.trim();
-    const phone = compose.elements.phone.value.trim();
     const data = new FormData(compose);
     data.set('name', firstName + ' ' + compose.elements.last_name.value.trim());
     data.set('consent_text', 'yes');
@@ -247,18 +317,41 @@
     compose.setAttribute('aria-busy', 'true');
     get('#intake-submit-label').textContent = 'Sending…';
 
+    sentReason = reason.value;
+    closedDuringSend = false;
+    sendingView();
+    let timer;
+    let rejected = false;
     try {
+      const controller = new AbortController();
+      timer = setTimeout(() => controller.abort(), 25000);
       const response = await fetch(compose.action, {
         method: 'POST',
+        signal: controller.signal,
         headers: { Accept: 'application/json' },
         body: data
       });
-      if (!response.ok) throw new Error('Request was rejected');
+      if (!response.ok) {
+        rejected = response.status === 422;
+        throw new Error('Request was not confirmed');
+      }
     } catch {
-      showStatus('That didn’t go through. Try again or call or text (865) 567-0233.', 'error');
-      if (dialog.open) status.focus();
+      const message = rejected
+        ? 'Your previous request was not accepted. Please check the details and try again or call (865) 567-0233.'
+        : 'We couldn’t confirm delivery. Call (865) 567-0233 to check before resending.';
+      if (!dialog.open) unseen = message;
+      if (closedDuringSend || !dialog.open) clearDraft();
+      if (!rejected) {
+        compose.elements.consent_contact.checked = false;
+        attribution.reopen(false);
+      }
+      restoreReason();
+      compose.hidden = get('.intake-channel').hidden = get('#intake-help').hidden = false;
+      showStatus(message, 'error');
+      focusStatus();
       return;
     } finally {
+      clearTimeout(timer);
       pending = submit.disabled = false;
       for (const control of controls) control.disabled = false;
       compose.removeAttribute('aria-busy');
@@ -266,14 +359,10 @@
     }
 
     received = true;
-    compose.hidden = true;
-    get('#routing').hidden = true;
-    get('.intake-channel').hidden = true;
-    get('#intake-help').hidden = true;
-    get('#requesttitle').textContent = 'Request received';
-    showStatus(`Got it, ${firstName}. We’ll follow up at ${phone} to confirm the next step. For an active leak, please call us now.`, 'success');
-    if (dialog.open) status.focus();
+    if (!dialog.open) unseen = 'success';
+    deliveryView('Request received', 'We’ll follow up to confirm the next step. No need to resend. For an active leak, please call us now.', 'success');
     attribution.acknowledge(data);
+    clearDraft();
     (window.dataLayer ||= []).push({ event: 'form_submit', form: 'main' });
   }, { capture: true });
 })();
