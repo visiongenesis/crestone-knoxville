@@ -274,3 +274,5 @@ main{display:block;container-type:normal}
 }
 #calc{scroll-margin-top:16px}
 @media(max-width:760px){.quote-page main :is(button,input,select,a,summary){scroll-margin-block:12px 68px}}
+
+.quote-page .qfine button[data-request]{min-height:44px;max-width:100%;white-space:normal}

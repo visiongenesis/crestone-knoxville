@@ -184,3 +184,14 @@
 .inside main .intro-copy .rowbtn .action{padding:.78em .86em;font-size:15px}
 .inside main .local-rule{margin:.65em 0 0}
 }
+
+/* Let the request receive native fragment focus clear of the header. */
+.page-roofing-roof-repair #leak-request{scroll-margin-block:clamp(5rem,25vh,12rem)}
+.page-roofing-roof-repair #leak-request:target:focus{outline:3px solid #50382a;outline-offset:4px}
+@media(max-width:420px) and (max-height:660px){
+ .page-storm-damage.inside main .crest .intro-copy{padding-top:16px}
+ .page-storm-damage.inside main .intro-copy .kicker{margin-bottom:8px}
+ .page-storm-damage.inside main .intro-copy h1{font-size:2.125rem}
+ .page-storm-damage.inside main .front .intro-copy>p:not(.fine){margin-block:12px}
+ .page-storm-damage.inside main .intro-copy .rowbtn{margin-top:12px;row-gap:8px}
+}
