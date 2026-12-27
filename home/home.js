@@ -6,15 +6,37 @@
   toggle.setAttribute('aria-label',sky.paused?'Play video':'Pause video');
   toggle.classList.toggle('playing',!sky.paused);
  }
- let resume=false;
- toggle.onclick=()=>sky.paused?play():sky.pause();
+ let resume=false, pending=false, ready=false, visible=false, timer, observer;
+ function cancelStart(){
+  pending=false;
+  clearTimeout(timer);
+  observer?.disconnect();
+  document.removeEventListener('visibilitychange',tryStart);
+ }
+ function tryStart(){
+  if(!pending||!ready||!visible||document.hidden||movie.open)return;
+  cancelStart();
+  if(!reduced.matches&&!navigator.connection?.saveData)play();
+ }
+ toggle.onclick=()=>{cancelStart();sky.paused?play():sky.pause()};
  sky.onplay=sky.onpause=sync;
- reduced.onchange=()=>{if(reduced.matches)sky.pause()};
+ reduced.onchange=()=>{if(reduced.matches){cancelStart();resume=false;sky.pause()}};
  if(!reduced.matches&&!navigator.connection?.saveData&&!new URLSearchParams(location.search).has('still')){
-   play()
+  // Give the preloaded poster first use of the connection. Explicit play never waits.
+  pending=true;
+  const poster=new Image();
+  const settled=()=>{ready=true;tryStart()};
+  timer=setTimeout(settled,6000);
+  poster.onload=poster.onerror=settled;
+  poster.src=sky.poster;
+  document.addEventListener('visibilitychange',tryStart);
+  if('IntersectionObserver' in window){
+   observer=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;tryStart()});
+   observer.observe(sky);
+  }else{visible=true;tryStart()}
  }
  $('[data-open="movie"]').addEventListener('click',()=>{resume=!sky.paused;sky.pause();big.currentTime=0});
- movie.addEventListener('close',()=>{if(resume)play()});
+ movie.addEventListener('close',()=>{if(resume)play();else tryStart()});
  const give=$('#give'), giving=$('#giving');
  give.onclick=()=>{
    giving.hidden=!giving.hidden;
