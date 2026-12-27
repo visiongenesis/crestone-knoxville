@@ -18,6 +18,75 @@
   let received = false;
   let returnTo = null;
 
+  // One page only. Never copy URL text into the packet. Keep this registry in sync with intake.
+  function campaign() {
+    if (typeof URLSearchParams !== 'function' || location.search.length > 2048) return;
+    const query = new URLSearchParams(location.search);
+    const keys = [...query.keys()].filter(k => /^utm_/i.test(k));
+    if (keys.some(k => !['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].includes(k) ||
+        query.getAll(k).length !== 1)) return;
+    const tag = query.get('utm_campaign');
+    if (keys.length === 1 && ['fox_brook', 'quick_quote_farragut', 'quick_quote_west_knoxville',
+        'quick_quote_tellico_village', 'quick_quote_sevier'].includes(tag)) return { utm_campaign: tag };
+    const source = query.get('utm_source'), content = query.get('utm_content');
+    if (tag === 'fox_brook' && source === 'postcard' && query.get('utm_medium') === 'print' && content === null)
+      return { utm_source: 'postcard', utm_medium: 'print', utm_campaign: 'fox_brook' };
+    if (tag !== 'tn_roof_inspection' || !['facebook', 'instagram'].includes(source) ||
+        query.get('utm_medium') !== 'organic_social' || ![null, 'am', 'pm'].includes(content)) return;
+    const tags = { utm_source: source, utm_medium: 'organic_social', utm_campaign: tag };
+    if (content) tags.utm_content = content;
+    return tags;
+  }
+
+  // Never derive campaign permission from contact consent or the text draft.
+  function requestContext(host, route) {
+    // Optional, separate from required contact consent. Never pass it into a text draft.
+    const tags = campaign();
+    let choice, requestKey;
+    if (tags) {
+      const line = document.createElement('div'), label = document.createElement('label');
+      line.className = route === 'main' ? 'field field--wide field--check' : 'confirm';
+      choice = document.createElement('input');
+      choice.type = 'checkbox';
+      choice.autocomplete = 'off';
+      choice.id = label.htmlFor = 'campaign-' + route;
+      label.textContent = 'Optional: include this link’s campaign code with my request so Crestone can measure which links work.';
+      line.append(choice, label);
+      host.append(line);
+    }
+
+    function addContext(data) {
+      for (const k of [...data.keys()]) {
+        if (/^(?:(?:first_)?utm_|gclid|fbclid|msclkid|campaign$|request_key|entry_route|campaign_opt_in)/i.test(k)) data.delete(k);
+      }
+      try { requestKey ||= 'q' + crypto.randomUUID().replace(/-/g, ''); } catch { return; }
+      if (!choice?.checked || !host.contains(choice) || choice.disabled) return;
+      if (tags.utm_source === 'postcard' && location.pathname === '/free-roof-inspection/')
+        data.set('campaign', 'Fox Brook | postcard | print');
+      data.set('campaign_opt_in', 'yes');
+      data.set('entry_route', route);
+      data.set('request_key', requestKey);
+      for (const [k, value] of Object.entries(tags)) data.set(k, value);
+    }
+
+    function acknowledge(data) {
+      // Transport success only. Keep the request key out of analytics.
+      if (!requestKey || !['Inspection', 'Roof review', 'Leak or repair', 'Replacement', 'Storm damage',
+          'Second opinion', 'Commercial property'].includes(data.get('reason'))) return;
+      document.dispatchEvent(new CustomEvent('crestone:intake-ok', { detail: { route, key: requestKey } }));
+    }
+
+    return {
+      addContext, acknowledge,
+      reopen(completed) {
+        if (choice) choice.checked = false;
+        if (completed) requestKey = null;
+      }
+    };
+  }
+  window.crestoneRequestContext = requestContext;
+  const attribution = requestContext(fields, 'main');
+
   function showStatus(message, outcome) {
     status.textContent = message;
     status.dataset.outcome = outcome;
@@ -78,6 +147,7 @@
 
   function startRequest() {
     if (pending) return;
+    attribution.reopen(received);
     if (received) {
       // Reset the completed submission without discarding this opener's reason.
       const nextReason = reason.value;
@@ -171,6 +241,7 @@
       if (time) data.set('review_time', time);
     }
 
+    attribution.addContext(data);
     pending = submit.disabled = true;
     for (const control of controls) control.disabled = true;
     compose.setAttribute('aria-busy', 'true');
@@ -202,6 +273,7 @@
     get('#requesttitle').textContent = 'Request received';
     showStatus(`Got it, ${firstName}. We’ll follow up at ${phone} to confirm the next step. For an active leak, please call us now.`, 'success');
     if (dialog.open) status.focus();
+    attribution.acknowledge(data);
     (window.dataLayer ||= []).push({ event: 'form_submit', form: 'main' });
   }, { capture: true });
 })();

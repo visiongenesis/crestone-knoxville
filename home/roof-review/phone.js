@@ -44,8 +44,8 @@ const form=$('#consult-form'); if(!form)return;
 const path=$('#plan').dataset.path,cabin=path==='cabin', fields=form.elements;
 const params=new URLSearchParams(location.search), val=k=>fields.namedItem(k)?.value.trim()||'';
 const from=['calculator','home','knoxville','farragut','sevier','sevierville','portfolio','inspection','comparison','metal','replacement','cabin','financing','loudon','fox-brook'].includes(params.get('from'))?params.get('from'):'direct';
-const source=campaign()||from;
 const panels=all('[data-panel]'),submit=$('#advance'),prev=$('#previous'),error=$('#plan-error');
+const attribution=window.crestoneRequestContext?.(panels[2],cabin?'cabin':'review');
 let active=0,sending=false,done=false,estimate=null,firstChange=false;
 const rates=JSON.parse($('#plan-rates').textContent);
 const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
@@ -119,7 +119,9 @@ function packet(){
  const address=val('street')+', '+val('city')+', TN '+val('zip');
  const priority=val('leak')==='Yes'?'Active leak reported':val('goal');
  data.set('_subject','Roof review | '+(cabin?'Cabin':'Home')+' | '+priority);
- data.set('reason','Roof review');data.set('page',location.pathname);data.set('source',source);
+ data.set('reason','Roof review');data.set('page',location.pathname);data.set('source',from);
+ attribution?.addContext(data);
+ if(data.has('campaign_opt_in')&&campaign())data.set('source',campaign());
  data.set('entry_page',from);data.set('property_type',path);
  data.set('name',val('first_name')+' '+val('last_name'));data.set('address',address.trim());
  data.set('consent_text','yes');data.set('consent_call','yes');
@@ -158,6 +160,7 @@ form.addEventListener('submit',async e=>{
   submit.disabled=prev.disabled=panels[2].disabled=false;submit.textContent='Request my review →';
  }
  if(!done)return;
+ attribution?.acknowledge(data);
  $('#next-note').textContent=val('leak')==='Yes'?'For an active leak, call (865) 567-0233 now.':cabin?'We’ll check the visit window and access arrangements with you first.':'We’ll check what we can answer now and what needs an on-site inspection.';
  form.hidden=true;$('#sent').hidden=false;focusBlock($('#sent'));track('review_requested',path);
  (window.dataLayer=window.dataLayer||[]).push({event:'form_submit',form:'roof_review'});
