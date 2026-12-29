@@ -20,10 +20,123 @@
   let sentReason, unseen = '';
   let closedDuringSend = false;
 
+  // Switch on only after a verified calendar write and read-back on the production service.
+  const outlookEnabled = false;
+  // The date and time are Eastern wall-clock values supplied by the booking service.
+  const street = get('label[for="intake-f-addr"]');
+  if (street) street.textContent = 'Street address, city and ZIP code';
+  const booking = document.createElement('section');
+  booking.id = 'inspection-booking';
+  booking.innerHTML = `<h3>Your free roof inspection</h3>
+    <p class="booking-note">One hour · Monday–Friday · Eastern time</p>
+    <div class="booking-options" role="group" aria-label="How would you like to arrange your inspection?">
+      <label><input type="radio" name="inspection_method" value="book" checked> Choose a time</label>
+      <label><input type="radio" name="inspection_method" value="call"> Have us call instead</label>
+    </div>
+    <div class="booking-picker"><label for="booking-date">Preferred date</label><select id="booking-date"><option value="">Choose a date</option></select>
+    <label for="booking-time">Preferred start time</label><select id="booking-time" disabled><option value="">Choose a time</option></select>
+    <p class="booking-message" role="status" aria-live="polite"></p></div>
+    <p class="booking-note">You don’t need to be home. We’ll contact you if severe weather or an access issue affects your inspection.</p>`;
+  first.closest('label').before(booking);
+  if (outlookEnabled) {
+    booking.querySelector('[for="booking-date"]').textContent = 'Available date';
+    booking.querySelector('[for="booking-time"]').textContent = 'Available start time';
+  }
+  const bookingStyle = document.createElement('style');
+  bookingStyle.textContent = `#request #inspection-booking{margin:16px 0;padding:16px;border:1px solid var(--rule,#d9d1c5);border-radius:8px;background:#f8f5ef}#request #inspection-booking[hidden],#request .booking-picker[hidden]{display:none}#request #inspection-booking h3{font-size:1.1rem;margin:0 0 4px}#request .booking-note{font-size:.875rem;line-height:1.45;margin:5px 0 12px}#request .booking-options{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}#request .booking-options label{display:flex;align-items:center;gap:7px;font-size:.9rem}#request .booking-options input{width:20px;height:20px;min-height:0;accent-color:var(--deep)}#request .booking-picker{display:grid;gap:6px}#request .booking-picker label{font-weight:600;font-size:.9rem}#request .booking-picker select{width:100%;min-height:44px;margin-bottom:6px;border:1px solid #91887d;border-radius:7px;padding:7px 9px;background:white;font:inherit;font-size:1rem;color:inherit}#request .booking-message{font-size:.875rem;margin:0 0 8px}#request .booking-message:empty{display:none}`;
+  document.head.append(bookingStyle);
+  const dateSelect = booking.querySelector('#booking-date');
+  const timeSelect = booking.querySelector('#booking-time');
+  const picker = booking.querySelector('.booking-picker');
+  const bookingMessage = booking.querySelector('.booking-message');
+  let available = [], loadVersion = 0, loaded = false, bookingKey, bookingFingerprint;
+  const method = () => booking.querySelector('input[name="inspection_method"]:checked').value;
+  const bookingActive = () => dialog.open && !compose.hidden && dialog.dataset.intake === 'web' && reason.value === 'Inspection';
+  const bookingSelected = () => bookingActive() && method() === 'book';
+  function formatDate(day) {
+    return new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(day + 'T12:00:00Z'));
+  }
+  function formatTime(slot) {
+    return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(new Date('2000-01-01T' + slot.slice(11) + ':00Z'));
+  }
+  function renderTimes() {
+    timeSelect.replaceChildren(new Option('Choose a time', ''));
+    for (const slot of available.filter(value => value.slice(0, 10) === dateSelect.value)) timeSelect.add(new Option(formatTime(slot), slot));
+    timeSelect.disabled = !dateSelect.value;
+  }
+  function preferredTimes() {
+    const now = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).format(new Date()).replace(' ', 'T');
+    const start = Date.parse([now.slice(0,10),'2027-01-04'].sort()[1] + 'T12:00:00Z');
+    const options = [];
+    for (let i=0; i<28; i++) {
+      const date = new Date(start + i*86400000);
+      if ([0,6].includes(date.getUTCDay())) continue;
+      for (let minutes=600; minutes<=900; minutes+=30) {
+        const slot = date.toISOString().slice(0,10) + 'T' + Math.floor(minutes/60) + (minutes%60 ? ':30' : ':00');
+        if (slot > now) options.push(slot);
+      }
+    }
+    return options;
+  }
+  async function loadSlots() {
+    const version = ++loadVersion;
+    loaded = false; available = [];
+    dateSelect.replaceChildren(new Option('Choose a date', ''));
+    dateSelect.disabled = true; renderTimes();
+    bookingMessage.textContent = 'Checking available appointments…';
+    try {
+      let result;
+      if (outlookEnabled) {
+        const response = await fetch('/api/inspection-booking', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        if (!response.ok) throw new Error('unavailable');
+        result = await response.json();
+      } else result = {slots:preferredTimes()};
+      if (!Array.isArray(result.slots)) throw new Error('invalid');
+      if (version !== loadVersion || !bookingSelected()) return;
+      available = [...new Set(result.slots.filter(v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T(?:10|11|12|13|14|15):(?:00|30)$/.test(v) && !v.endsWith('T15:30') && ![0, 6].includes(new Date(v.slice(0, 10) + 'T12:00:00Z').getUTCDay())))].sort();
+      for (const day of [...new Set(available.map(v => v.slice(0, 10)))]) dateSelect.add(new Option(formatDate(day), day));
+      dateSelect.disabled = !available.length;
+      loaded = true;
+      bookingMessage.textContent = available.length ? (outlookEnabled ? '' : 'We’ll contact you to confirm your time.') : 'No appointments are available online right now. Choose “Have us call instead” or call (865) 567-0233.';
+    } catch {
+      if (version !== loadVersion || !bookingSelected()) return;
+      bookingMessage.textContent = 'Appointments are unavailable online right now. Choose “Have us call instead” or call (865) 567-0233.';
+    }
+  }
+  function syncBooking(reset = false) {
+    booking.hidden = !bookingActive();
+    if (reason.value === 'Inspection') {
+      get('#review-preferences').hidden = dialog.dataset.intake === 'web';
+      if (dialog.open && !compose.hidden) {
+        get('#routing').hidden = dialog.dataset.intake === 'web';
+        if (!get('#routing').hidden) get('#routing').textContent = 'We’ll confirm a visit with you before scheduling.';
+      }
+    }
+    if (reset) {
+      ++loadVersion; loaded = false; available = [];
+      booking.querySelector('input[value="book"]').checked = true;
+      bookingKey = bookingFingerprint = null;
+    }
+    picker.hidden = !bookingSelected();
+    if (!bookingSelected()) ++loadVersion;
+    else if (!loaded) loadSlots();
+    if (dialog.dataset.intake === 'web') {
+      get('#intake-submit-label').textContent = bookingSelected() && outlookEnabled ? 'Book inspection' : 'Send request';
+      get('#intake-help').textContent = (bookingSelected() ? (outlookEnabled ? 'Book an available time below.' : 'Request a time that works for you.') : 'We’ll follow up to confirm the next step.') + ' Closing clears your draft.';
+      if (town.value.trim()) get('#intake-help').append(' Your town or ZIP from the text draft is included. Choose Text message to edit or clear it.');
+    }
+  }
+  dateSelect.addEventListener('change', renderTimes);
+  booking.addEventListener('change', event => {
+    if (event.target.name === 'inspection_method') syncBooking();
+  });
+  reason.addEventListener('change', () => syncBooking(true));
+
   // Never reuse an abandoned web request or a prepared SMS in a new dialog.
   function clearDraft() {
     const selected = reason.value;
     compose.reset();
+    syncBooking(true);
     reason.value = selected;
     get('#draft').hidden = true;
     get('#msg').textContent = '';
@@ -55,8 +168,10 @@
   }
 
   function restoreReason() {
-    reason.value = sentReason;
-    reason.dispatchEvent(new Event('change'));
+    if (reason.value !== sentReason) {
+      reason.value = sentReason;
+      reason.dispatchEvent(new Event('change'));
+    }
   }
 
   // One page only. Never copy URL text into the packet. Keep this registry in sync with intake.
@@ -72,6 +187,9 @@
     const source = query.get('utm_source'), content = query.get('utm_content');
     if (tag === 'fox_brook' && source === 'postcard' && query.get('utm_medium') === 'print' && content === null)
       return { utm_source: 'postcard', utm_medium: 'print', utm_campaign: 'fox_brook' };
+    if (tag === 'knoxville30' && source === 'facebook' && query.get('utm_medium') === 'paid_social' &&
+        ['hail', 'repair', 'snow'].includes(content))
+      return { utm_source: source, utm_medium: 'paid_social', utm_campaign: tag, utm_content: content };
     if (tag !== 'tn_roof_inspection' || !['facebook', 'instagram'].includes(source) ||
         query.get('utm_medium') !== 'organic_social' || ![null, 'am', 'pm'].includes(content)) return;
     const tags = { utm_source: source, utm_medium: 'organic_social', utm_campaign: tag };
@@ -187,6 +305,7 @@
     }
     clearValidation();
     showStatus('', '');
+    syncBooking(true);
   }
 
   for (const control of controls) {
@@ -205,9 +324,10 @@
       sendingView();
       return;
     }
-    if (unseen === 'success') {
+    if (unseen === 'success' || unseen?.kind === 'booking') {
+      const previous = unseen;
       unseen = '';
-      deliveryView('Previous request received', 'We’ll follow up to confirm the next step. No need to resend. For a different request, close and reopen this form.', 'success');
+      deliveryView(previous.kind === 'booking' ? 'Inspection booked' : 'Previous request received', previous.kind === 'booking' ? previous.message : 'We’ll follow up to confirm the next step. No need to resend. For a different request, close and reopen this form.', 'success');
       return;
     }
     const previousError = unseen;
@@ -293,6 +413,11 @@
     if (pending || received || compose.elements.company_url.value) return;
     showStatus('', '');
     if (!validate()) return;
+    if (bookingSelected() && !timeSelect.value) {
+      bookingMessage.textContent = 'Please choose a date and time, or choose “Have us call instead”.';
+      (dateSelect.value ? timeSelect : dateSelect).focus();
+      return;
+    }
 
     const firstName = first.value.trim();
     const data = new FormData(compose);
@@ -312,6 +437,35 @@
     }
 
     attribution.addContext(data);
+    data.delete('inspection_method');
+    const isBooking = bookingSelected() && outlookEnabled;
+    const preference = !outlookEnabled && bookingSelected() ? timeSelect.value : '';
+    const requestedTime = preference && formatDate(preference.slice(0,10)) + ' at ' + formatTime(preference) + ' Eastern';
+    if (preference) {
+      if (!preferredTimes().includes(preference)) {
+        loadSlots();
+        bookingMessage.textContent = 'Please choose a future date and time.';
+        dateSelect.focus();
+        return;
+      }
+      data.set('preferred_inspection', requestedTime + ' (one hour, please confirm)');
+      data.set('notes', 'Requested inspection: ' + requestedTime + ' (one hour, please confirm).' + (notes ? '\n' + notes : ''));
+    }
+    let payload;
+    if (isBooking) {
+      payload = {
+        slot: timeSelect.value, first_name: firstName,
+        last_name: compose.elements.last_name.value.trim(), phone: compose.elements.phone.value.trim(),
+        email: compose.elements.email.value.trim(), address: address.value.trim(), notes,
+        consent_contact: true, reason: 'Inspection', page: location.pathname
+      };
+      for (const key of ['campaign', 'campaign_opt_in', 'entry_route', 'request_key', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+        if (data.has(key)) payload[key] = data.get(key);
+      }
+      const fingerprint = JSON.stringify(payload);
+      if (fingerprint !== bookingFingerprint) { bookingKey = crypto.randomUUID(); bookingFingerprint = fingerprint; }
+      payload.requestId = bookingKey;
+    }
     pending = submit.disabled = true;
     for (const control of controls) control.disabled = true;
     compose.setAttribute('aria-busy', 'true');
@@ -321,32 +475,40 @@
     closedDuringSend = false;
     sendingView();
     let timer;
-    let rejected = false;
+    let rejected = false, conflict = false, unavailable = false, confirmedSlot;
     try {
       const controller = new AbortController();
       timer = setTimeout(() => controller.abort(), 25000);
-      const response = await fetch(compose.action, {
+      const response = await fetch(isBooking ? '/api/inspection-booking' : compose.action, {
         method: 'POST',
         signal: controller.signal,
-        headers: { Accept: 'application/json' },
-        body: data
+        headers: isBooking ? { Accept: 'application/json', 'Content-Type': 'application/json' } : { Accept: 'application/json' },
+        body: isBooking ? JSON.stringify(payload) : data
       });
       if (!response.ok) {
         rejected = response.status === 422;
+        conflict = isBooking && response.status === 409;
+        unavailable = isBooking && response.status === 503;
         throw new Error('Request was not confirmed');
       }
+      if (isBooking) {
+        const result = await response.json();
+        if (result.booked !== true || result.slot !== payload.slot) throw new Error('Unconfirmed booking');
+        confirmedSlot = result.slot;
+      }
     } catch {
-      const message = rejected
+      const message = conflict ? 'That time is no longer available. Please choose another time.' : unavailable ? 'Online booking is unavailable. Choose “Have us call instead” or call (865) 567-0233.' : rejected
         ? 'Your previous request was not accepted. Please check the details and try again or call (865) 567-0233.'
-        : 'We couldn’t confirm delivery. Call (865) 567-0233 to check before resending.';
+        : isBooking ? 'We couldn’t confirm your booking. Call (865) 567-0233 to check before trying again.' : 'We couldn’t confirm delivery. Call (865) 567-0233 to check before resending.';
       if (!dialog.open) unseen = message;
       if (closedDuringSend || !dialog.open) clearDraft();
-      if (!rejected) {
+      if (!rejected && !conflict && !unavailable) {
         compose.elements.consent_contact.checked = false;
         attribution.reopen(false);
       }
       restoreReason();
       compose.hidden = get('.intake-channel').hidden = get('#intake-help').hidden = false;
+      if (conflict && dialog.open) loadSlots();
       showStatus(message, 'error');
       focusStatus();
       return;
@@ -355,12 +517,13 @@
       pending = submit.disabled = false;
       for (const control of controls) control.disabled = false;
       compose.removeAttribute('aria-busy');
-      get('#intake-submit-label').textContent = 'Send request';
+      get('#intake-submit-label').textContent = bookingSelected() && outlookEnabled ? 'Book inspection' : 'Send request';
     }
 
     received = true;
-    if (!dialog.open) unseen = 'success';
-    deliveryView('Request received', 'We’ll follow up to confirm the next step. No need to resend. For an active leak, please call us now.', 'success');
+    const confirmation = isBooking ? 'Your inspection is confirmed for ' + formatDate(confirmedSlot.slice(0, 10)) + ' at ' + formatTime(confirmedSlot) + ' Eastern. Questions? Call (865) 567-0233.' : preference ? 'You requested ' + requestedTime + '. We’ll contact you to confirm your inspection. Questions? Call (865) 567-0233.' : 'We’ll follow up to confirm the next step. No need to resend. For an active leak, please call us now.';
+    if (!dialog.open) unseen = isBooking ? { kind: 'booking', message: confirmation } : 'success';
+    deliveryView(isBooking ? 'Inspection booked' : 'Request received', confirmation, 'success');
     attribution.acknowledge(data);
     clearDraft();
     (window.dataLayer ||= []).push({ event: 'form_submit', form: 'main' });
